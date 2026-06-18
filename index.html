@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Sheza ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- PARTICLE BACKGROUND -->
+
+<div id="particles"></div>
+
+<!-- FLOATING HEARTS -->
+
+<div id="hearts-container"></div>
+
+<!-- ========================= -->
+
+<!-- LOADING SCREEN -->
+
+<!-- ========================= -->
+
+<section id="loadingScreen" class="screen active">
+
+<div class="glass-card loading-card">
+
+<div class="loading-icon">
+💖
+</div>
+
+<h1>Initializing Birthday Protocol</h1>
+
+<p>
+Menyiapkan kejutan spesial untuk Sheza...
+</p>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- SAFE PAGE -->
+
+<!-- ========================= -->
+
+<section id="safePage" class="screen">
+
+<div class="glass-card safe-card">
+
+<div class="safe-icon">
+🔐
+</div>
+
+<h1>Brankas Rahasia</h1>
+
+<p class="hint">
+Hint: Angka Tanggal dan Bulan Lahirmu
+</p>
+
+<div class="pin-group">
+
+<input class="pin" maxlength="1" type="password">
+<input class="pin" maxlength="1" type="password">
+<input class="pin" maxlength="1" type="password">
+<input class="pin" maxlength="1" type="password">
+
+</div>
+
+<button class="btn" onclick="checkPassword()">
+Buka Brankas
+</button>
+
+<div id="passwordMessage"></div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- BIRD PAGE -->
+
+<!-- ========================= -->
+
+<section id="birdPage" class="screen">
+
+<div class="glass-card bird-card">
+
+<div class="birthday-title">
+🎉 Selamat Ulang Tahun 🎉
+</div>
+
+<div class="bird-scene">
+
+<div class="bird">
+🕊️
+</div>
+
+<div class="envelope">
+✉️
+</div>
+
+</div>
+
+<h2>
+Seseorang mengirimkan amplop berisikan pesan untukmu
+</h2>
+
+<p>
+Buka sekarang untuk membaca pesan spesial ❤️
+</p>
+
+<button class="btn" onclick="openLetter()">
+Buka Sekarang
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- LETTER PAGE -->
+
+<!-- ========================= -->
+
+<section id="letterPage" class="screen">
+
+<div class="letter-container">
+
+<div class="letter-paper">
+
+<div class="letter-header">
+
+<div class="dear-text">
+Dear: Diaz ❤️
+</div>
+
+<div class="photo-stack">
+
+<div class="photo photo-1">
+<img src="foto1.jpg" alt="Foto 1">
+</div>
+
+<div class="photo photo-2">
+<img src="foto2.jpg" alt="Foto 2">
+</div>
+
+</div>
+
+</div>
+
+<div class="letter-content">
+
+<h1>
+🎂 Selamat Ulang Tahun Sheza ❤️
+</h1>
+
+<p>
+Selamat ulang tahun zaa!. Hari ini adalah hari spesialmu, dan aku berharap setiap langkah yang kamu jalani dipenuhi kebahagiaan, kesehatan, serta keberkahan yang tidak pernah putus.
+
+<p>
+Di usia yang baru ini, semoga semua impian yang selama ini kamu perjuangkan perlahan menjadi kenyataan. Semoga setiap doa baik yang kamu panjatkan dikabulkan pada waktu terbaik. Aku juga berharap senyummu selalu terjaga, hatimu selalu kuat menghadapi setiap tantangan, dan hidupmu selalu dipenuhi oleh orang-orang yang tulus menyayangimu.
+</p>
+
+<p>
+Apa pun yang akan terjadi ke depan, aku akan selalu mendoakan agar kamu menemukan kebahagiaan dalam setiap langkahmu. Semoga tahun ini menjadi salah satu tahun terbaik yang pernah kamu miliki, penuh cerita indah, pengalaman berharga, dan kenangan yang tidak terlupakan.
+</p>
+
+<h2 class="closing-text">
+Happy Birthday, Sheza ❤️
+</h2>
+
+</div>
+
+<div class="letter-footer">
+
+<button class="btn" onclick="showWishForm()">
+Lanjutkan
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- WISH PAGE -->
+
+<!-- ========================= -->
+
+<section id="wishPage" class="screen">
+
+<div class="glass-card wish-card">
+
+<h1>
+💌 Tulis Harapanmu
+</h1>
+
+<p>
+Tuliskan doa atau harapanmu untuk masa depan.
+</p>
+
+<textarea
+id="wishText"
+placeholder="Tuliskan harapanmu di sini...">
+</textarea>
+
+<button class="btn" onclick="sendToWhatsapp()">
+Kirim ke WhatsApp
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- SEND PAGE -->
+
+<!-- ========================= -->
+
+<section id="sendPage" class="screen">
+
+<div class="glass-card send-card">
+
+<div class="send-envelope">
+✉️
+</div>
+
+<div class="send-bird">
+🕊️
+</div>
+
+<h2>Mengirim Pesan...</h2>
+
+<p>
+Merpati sedang mengantarkan harapanmu ❤️
+</p>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

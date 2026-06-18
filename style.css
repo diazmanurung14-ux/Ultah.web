@@ -1,0 +1,380 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a);
+overflow:hidden;
+color:white;
+height:100vh;
+}
+
+/* ========================= */
+/* BACKGROUND EFFECTS */
+/* ========================= */
+
+#particles{
+position:fixed;
+inset:0;
+z-index:-2;
+background:
+radial-gradient(circle at 20% 20%,rgba(236,72,153,.15),transparent 40%),
+radial-gradient(circle at 80% 30%,rgba(139,92,246,.15),transparent 40%),
+radial-gradient(circle at 50% 80%,rgba(59,130,246,.1),transparent 40%);
+}
+
+#hearts-container{
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+color:#ff4d8d;
+animation:floatUp linear forwards;
+opacity:.8;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh) scale(.5);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-120px) scale(1.2);opacity:0;}
+}
+
+/* ========================= */
+/* SCREEN SYSTEM */
+/* ========================= */
+
+.screen{
+position:absolute;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+animation:fade .8s ease;
+}
+
+.screen.active{
+display:flex;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* ========================= */
+/* GLASS CARD BASE */
+/* ========================= */
+
+.glass-card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:25px;
+padding:35px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+}
+
+/* ========================= */
+/* LOADING */
+/* ========================= */
+
+.loading-card{
+width:420px;
+}
+
+.loading-icon{
+font-size:60px;
+margin-bottom:10px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.2);}
+}
+
+.progress{
+width:100%;
+height:10px;
+background:rgba(255,255,255,.1);
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+#progressBar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ec4899,#8b5cf6);
+border-radius:20px;
+}
+
+/* ========================= */
+/* SAFE BOX */
+/* ========================= */
+
+.safe-card{
+width:450px;
+}
+
+.safe-icon{
+font-size:70px;
+margin-bottom:10px;
+}
+
+.hint{
+opacity:.8;
+margin:10px 0 20px;
+}
+
+.pin-group{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:20px;
+}
+
+.pin{
+width:55px;
+height:55px;
+border:none;
+border-radius:12px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+outline:none;
+}
+
+.pin:focus{
+transform:scale(1.1);
+}
+
+.btn{
+background:linear-gradient(135deg,#ec4899,#8b5cf6);
+border:none;
+padding:12px 25px;
+border-radius:12px;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+margin-top:10px;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(236,72,153,.3);
+}
+
+.success{
+color:#22c55e;
+font-weight:bold;
+margin-top:15px;
+}
+
+.error{
+color:#ef4444;
+font-weight:bold;
+margin-top:15px;
+}
+
+/* ========================= */
+/* BIRD PAGE */
+/* ========================= */
+
+.bird-card{
+width:500px;
+}
+
+.birthday-title{
+font-size:20px;
+font-weight:bold;
+margin-bottom:15px;
+color:#ffd166;
+animation:pulse 2s infinite;
+}
+
+.bird{
+font-size:90px;
+animation:fly 3s infinite ease-in-out;
+}
+
+@keyframes fly{
+0%,100%{transform:translateX(-20px);}
+50%{transform:translateX(20px);}
+}
+
+.envelope{
+font-size:50px;
+margin-top:-10px;
+}
+
+/* ========================= */
+/* LETTER */
+/* ========================= */
+
+.letter-container{
+width:100%;
+display:flex;
+justify-content:center;
+}
+
+.letter-paper{
+background:white;
+color:#222;
+width:850px;
+max-width:95%;
+border-radius:20px;
+padding:40px;
+overflow-y:auto;
+max-height:90vh;
+box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.letter-header{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+}
+
+.dear-text{
+font-weight:bold;
+font-size:18px;
+}
+
+.photo-stack{
+position:relative;
+width:220px;
+height:200px;
+}
+
+.photo{
+position:absolute;
+width:150px;
+height:170px;
+background:white;
+padding:8px;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.photo-1{
+transform:rotate(-10deg);
+left:0;
+}
+
+.photo-2{
+transform:rotate(10deg);
+right:0;
+top:20px;
+}
+
+.letter-content h1{
+margin:20px 0;
+color:#ec4899;
+}
+
+.letter-content p{
+line-height:1.8;
+margin-bottom:15px;
+text-align:justify;
+}
+
+.closing-text{
+margin-top:25px;
+font-size:40px;
+font-family:'Great Vibes',cursive;
+color:#ec4899;
+text-align:center;
+}
+
+/* ========================= */
+/* WISH */
+/* ========================= */
+
+.wish-card{
+width:600px;
+}
+
+textarea{
+width:100%;
+height:200px;
+border:none;
+border-radius:15px;
+padding:15px;
+margin-top:15px;
+resize:none;
+font-size:15px;
+outline:none;
+}
+
+/* ========================= */
+/* SEND ANIMATION */
+/* ========================= */
+
+.send-card{
+width:400px;
+}
+
+.send-envelope{
+font-size:90px;
+animation:bounce 1.5s infinite;
+}
+
+.send-bird{
+font-size:70px;
+margin-top:15px;
+animation:sendFly 4s linear infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+@keyframes sendFly{
+0%{transform:translateX(-200px);}
+100%{transform:translateX(200px) translateY(-80px);}
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+.letter-header{
+flex-direction:column;
+gap:20px;
+}
+
+.photo-stack{
+align-self:center;
+}
+
+.letter-paper{
+padding:25px;
+}
+
+.safe-card,.wish-card,.bird-card{
+width:95%;
+}
+
+.closing-text{
+font-size:32px;
+}
+}
